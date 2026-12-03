@@ -1,0 +1,17 @@
+# Windows
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Arquivos temporários
+*.tmp
+*.log
+*.bak
+
+# Dependências
+node_modules/
+
+# Arquivos de ambiente
+.env
+.env.*
+!.env.example

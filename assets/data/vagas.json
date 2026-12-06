@@ -1,0 +1,53 @@
+
+[
+  {
+    "id": 1,
+    "empresa": "TechStart",
+    "cargo": "Desenvolvedor Front-End Júnior",
+    "descricao": "Oportunidade para desenvolver interfaces web.",
+    "habilidades": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "id": 2,
+    "empresa": "WebMais",
+    "cargo": "Desenvolvedor Web Júnior",
+    "descricao": "Desenvolvimento de aplicações web modernas.",
+    "habilidades": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React"
+    ]
+  },
+  {
+    "id": 3,
+    "empresa": "CodeNova",
+    "cargo": "Desenvolvedor Front-End Júnior",
+    "descricao": "Desenvolvimento de interfaces e integração com equipes.",
+    "habilidades": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Git",
+      "React"
+    ]
+  },
+  {
+    "id": 4,
+    "empresa": "NovaTech",
+    "cargo": "Desenvolvedor Front-End Júnior",
+    "descricao": "Desenvolvimento de aplicações com tecnologias modernas.",
+    "habilidades": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Git",
+      "React",
+      "TypeScript"
+    ]
+  }
+]

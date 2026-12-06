@@ -1,0 +1,43 @@
+// Perfil inicial de demonstração do candidato.
+export const candidatoInicial = {
+    nome: "André",
+    area: "Front-End",
+    nivel: "Júnior",
+    objetivo: "Conseguir uma vaga Front-End Júnior",
+    habilidades: ["HTML", "CSS", "JavaScript"],
+    experienciaMeses: 0
+};
+
+// Chave utilizada para identificar o perfil no localStorage.
+const CHAVE_PERFIL = "skillmatch-perfil";
+
+// Recupera o perfil salvo ou utiliza o perfil inicial.
+export function carregarPerfil() {
+    try {
+        const perfilSalvo = localStorage.getItem(CHAVE_PERFIL);
+
+        if (perfilSalvo === null) {
+            return candidatoInicial;
+        }
+
+        return JSON.parse(perfilSalvo);
+
+    } catch (erro) {
+        console.error("Erro ao recuperar o perfil salvo:", erro);
+        return candidatoInicial;
+    }
+}
+
+// Salva o perfil do candidato no localStorage.
+export function salvarPerfil(perfil) {
+    try {
+        const perfilEmTexto = JSON.stringify(perfil);
+
+        localStorage.setItem(CHAVE_PERFIL, perfilEmTexto);
+
+        return true;
+    } catch (erro) {
+        console.error("Erro ao salvar o perfil:", erro);
+        return false;
+    }
+}

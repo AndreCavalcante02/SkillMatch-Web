@@ -1,1 +1,7 @@
-console.log("main.js carregado com sucesso!");
+import {
+    Vaga,
+    VagaFrontEnd,
+    identificarHabilidades,
+    calcularCompatibilidade,
+    classificarCompatibilidade
+} from "./motor.js";

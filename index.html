@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="description"
-        content="SkillMatch-Web: encontre oportunidades de emprego compatíveis com suas habilidades profissionais."
-    >
+    <meta name="description"
+        content="SkillMatch-Web: encontre oportunidades de emprego compatíveis com suas habilidades profissionais.">
+
+    <link rel="stylesheet" href="./assets/styles/index.style.css">
 
     <title>SkillMatch-Web | Encontre sua oportunidade</title>
 </head>
@@ -23,12 +24,58 @@
 
         <section id="perfil">
             <h2>Perfil do candidato</h2>
+
             <div id="dados-candidato"></div>
+
+            <form id="form-perfil">
+                <div>
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div>
+                    <label for="area">Área profissional:</label>
+                    <input type="text" id="area" name="area" required>
+                </div>
+
+                <div>
+                    <label for="nivel">Nível profissional:</label>
+                    <select id="nivel" name="nivel" required>
+                        <option value="Júnior">Júnior</option>
+                        <option value="Pleno">Pleno</option>
+                        <option value="Sênior">Sênior</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="habilidades">Habilidades:</label>
+                    <input type="text" id="habilidades" name="habilidades" placeholder="HTML, CSS, JavaScript" required>
+                </div>
+
+                <div>
+                    <label for="experiencia">Experiência (em meses):</label>
+                    <input type="number" id="experiencia" name="experiencia" min="0" required>
+                </div>
+
+                <div>
+                    <label for="objetivo">Objetivo profissional:</label>
+                    <input type="text" id="objetivo" name="objetivo" required>
+                </div>
+
+                <button type="submit">Salvar perfil</button>
+            </form>
+
         </section>
 
         <section id="resultado">
             <h2>Compatibilidade com as vagas</h2>
+            <p id="status-vagas" role="status" aria-live="polite"></p>
             <div id="lista-vagas"></div>
+        </section>
+
+        <section id="recomendacoes">
+            <h2>Recomendações de estudo</h2>
+            <div id="lista-recomendacoes"></div>
         </section>
 
     </main>
@@ -40,4 +87,5 @@
     <script type="module" src="./assets/scripts/main.js"></script>
 
 </body>
+
 </html>

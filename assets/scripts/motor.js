@@ -28,11 +28,15 @@ export class VagaFrontEnd extends Vaga {
 export function identificarHabilidades(candidato, vaga) {
 
     const encontradas = vaga.habilidades.filter(habilidade =>
-        candidato.habilidades.find(item => item === habilidade) !== undefined
+        candidato.habilidades.find(item =>
+            item.trim().toLowerCase() === habilidade.trim().toLowerCase()
+        ) !== undefined
     );
 
     const faltantes = vaga.habilidades.filter(habilidade =>
-        candidato.habilidades.find(item => item === habilidade) === undefined
+        candidato.habilidades.find(item =>
+            item.trim().toLowerCase() === habilidade.trim().toLowerCase()
+        ) === undefined
     );
 
     return {
@@ -71,4 +75,23 @@ export function classificarCompatibilidade(percentual) {
     }
 
     return "Baixa";
+}
+
+// Identifica as habilidades mais solicitadas pelas vagas.
+export function recomendarEstudos(vagas, candidato) {
+
+    const habilidadesFaltantes = vagas.flatMap(vaga =>
+        identificarHabilidades(candidato, vaga).faltantes
+    );
+
+    const frequenciaHabilidades = habilidadesFaltantes.reduce(
+        (frequencia, habilidade) => {
+            frequencia[habilidade] = (frequencia[habilidade] || 0) + 1;
+
+            return frequencia;
+        },
+        {}
+    );
+
+    return frequenciaHabilidades;
 }

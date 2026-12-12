@@ -54,3 +54,25 @@ export async function carregarVagas() {
 
     return vagas;
 }
+
+
+// Procura o perfil salvo pelo nome informado.
+export function buscarPerfilPorNome(nome) {
+    try {
+        const perfilSalvo = localStorage.getItem(CHAVE_PERFIL);
+
+        if (perfilSalvo === null) {
+            return null;
+        }
+
+        const candidato = JSON.parse(perfilSalvo);
+
+        return candidato.nome.trim().toLowerCase() === nome.trim().toLowerCase()
+            ? candidato
+            : null;
+
+    } catch (erro) {
+        console.error("Erro ao buscar o perfil:", erro);
+        return null;
+    }
+}

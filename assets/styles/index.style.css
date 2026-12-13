@@ -1,0 +1,184 @@
+/* Remove espaçamentos padrão e facilita o cálculo dos tamanhos. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configura a aparência geral da página. */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* Estilização do cabeçalho principal. */
+header {
+    background-color: #1e3a5f;
+    color: #ffffff;
+    text-align: center;
+    padding: 32px 20px;
+}
+
+/* Título principal. */
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+/* Texto abaixo do título. */
+header p {
+    font-size: 1rem;
+    color: #dbeafe;
+}
+
+/* Organiza e centraliza o conteúdo principal. */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+/* Organiza visualmente as seções da aplicação. */
+main section {
+    background-color: #ffffff;
+    padding: 24px;
+    margin-bottom: 24px;
+    border-radius: 8px;
+}
+
+/* Estiliza os títulos das seções. */
+main section h2 {
+    color: #1e3a5f;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+}
+
+/* Organiza os campos do formulário. */
+form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+/* Padroniza os campos de preenchimento. */
+form input,
+form select {
+    width: 100%;
+    max-width: 480px;
+    padding: 10px;
+    margin-top: 4px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* Estiliza os botões do formulário. */
+form button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    background-color: #1e3a5f;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Altera a aparência do botão ao passar o mouse. */
+form button:hover {
+    background-color: #2c5282;
+}
+
+/* Organiza os cartões de vagas com Flexbox. */
+#lista-vagas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Estiliza cada cartão de vaga. */
+#lista-vagas article {
+    flex: 1 1 250px;
+    padding: 16px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background-color: #f9fafb;
+}
+
+/* Destaca o nome da empresa em cada vaga. */
+#lista-vagas article h3 {
+    color: #1e3a5f;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+/* Organiza os textos dentro dos cartões. */
+#lista-vagas article p {
+    margin-bottom: 8px;
+}
+
+/* Organiza visualmente as recomendações de estudo. */
+#lista-recomendacoes p {
+    background-color: #f0f4f8;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-left: 4px solid #1e3a5f;
+    border-radius: 4px;
+}
+
+/* Estiliza o rodapé da aplicação. */
+footer {
+    background-color: #1e3a5f;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+/* Ajustes para telas pequenas. */
+@media (max-width: 600px) {
+    header {
+        padding: 24px 16px;
+    }
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+
+    main section {
+        padding: 16px;
+    }
+
+    #lista-vagas article {
+        flex: 1 1 100%;
+    }
+}
+
+/* Padroniza o campo de objetivo. */
+form textarea {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100px;
+    padding: 10px;
+    margin-top: 4px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+/* Destaca os campos quando recebem foco. */
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: 2px solid #1e3a5f;
+    outline-offset: 2px;
+    border-color: #1e3a5f;
+}

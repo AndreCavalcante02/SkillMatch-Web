@@ -14,19 +14,12 @@ export function exibirStatus(mensagem) {
 export function renderizarVagas(vagas, candidato) {
     const listaVagas = document.getElementById("lista-vagas");
     listaVagas.innerHTML = "";
-
     vagas.forEach(vaga => {
         const cartao = document.createElement("article");
+
         const resultado = calcularCompatibilidade(candidato, vaga);
+
         const classificacao = classificarCompatibilidade(resultado.percentual);
-
-        console.log(vaga.empresa, {
-            percentual: resultado.percentual,
-            classificacao: classificacao,
-            encontradas: resultado.encontradas,
-            faltantes: resultado.faltantes
-        });
-
         const titulo = document.createElement("h3");
         titulo.textContent = vaga.empresa;
 
@@ -36,16 +29,21 @@ export function renderizarVagas(vagas, candidato) {
         const descricao = document.createElement("p");
 
         const compatibilidade = document.createElement("p");
+
         compatibilidade.textContent = `Compatibilidade: ${resultado.percentual}%`;
         descricao.textContent = vaga.descricao;
 
         const nivelCompatibilidade = document.createElement("p");
+
         nivelCompatibilidade.textContent = `Classificação: ${classificacao}`;
 
         const habilidadesEncontradas = document.createElement("p");
-        habilidadesEncontradas.textContent = `Habilidades encontradas: ${resultado.encontradas.join(", ")}`;
+
+        habilidadesEncontradas.textContent =
+            `Habilidades encontradas: ${resultado.encontradas.join(", ")}`;
 
         const habilidadesFaltantes = document.createElement("p");
+
         habilidadesFaltantes.textContent = resultado.faltantes.length > 0
             ? `Habilidades faltantes: ${resultado.faltantes.join(", ")}`
             : "Habilidades faltantes: Nenhuma";
@@ -58,9 +56,6 @@ export function renderizarVagas(vagas, candidato) {
         cartao.appendChild(habilidadesEncontradas);
         cartao.appendChild(habilidadesFaltantes);
         listaVagas.appendChild(cartao);
-
-
-
     });
 
 }
@@ -153,4 +148,42 @@ export function renderizarPerfil(candidato) {
     areaPerfil.appendChild(habilidades);
     areaPerfil.appendChild(experiencia);
     areaPerfil.appendChild(objetivo);
+}
+
+// Exibe a melhor oportunidade para o candidato.
+export function renderizarMelhorVaga(vaga, candidato) {
+    const areaMelhorVaga = document.getElementById("dados-melhor-vaga");
+
+    areaMelhorVaga.innerHTML = "";
+
+    if (!vaga) {
+        areaMelhorVaga.textContent = "Nenhuma vaga disponível.";
+        return;
+    }
+
+    const resultado = calcularCompatibilidade(candidato, vaga);
+    const classificacao = classificarCompatibilidade(resultado.percentual);
+
+    const empresa = document.createElement("h3");
+    empresa.textContent = vaga.empresa;
+
+    const cargo = document.createElement("p");
+    cargo.textContent = vaga.cargo;
+
+    const percentual = document.createElement("p");
+    percentual.textContent = `Compatibilidade: ${resultado.percentual}%`;
+
+    const nivel = document.createElement("p");
+    nivel.textContent = `Classificação: ${classificacao}`;
+
+    const faltantes = document.createElement("p");
+    faltantes.textContent = resultado.faltantes.length > 0
+        ? `Habilidades para desenvolver: ${resultado.faltantes.join(", ")}`
+        : "Você possui todas as habilidades exigidas!";
+
+    areaMelhorVaga.appendChild(empresa);
+    areaMelhorVaga.appendChild(cargo);
+    areaMelhorVaga.appendChild(percentual);
+    areaMelhorVaga.appendChild(nivel);
+    areaMelhorVaga.appendChild(faltantes);
 }

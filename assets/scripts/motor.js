@@ -95,3 +95,23 @@ export function recomendarEstudos(vagas, candidato) {
 
     return frequenciaHabilidades;
 }
+
+// Identifica a vaga com maior percentual de compatibilidade.
+export function encontrarMelhorVaga(vagas, candidato) {
+    if (vagas.length === 0) {
+        return null;
+    }
+
+    return vagas.reduce((melhorVaga, vagaAtual) => {
+        const resultadoAtual = calcularCompatibilidade(candidato, vagaAtual);
+
+        const resultadoMelhor = calcularCompatibilidade(
+            candidato,
+            melhorVaga
+        );
+
+        return resultadoAtual.percentual > resultadoMelhor.percentual
+            ? vagaAtual
+            : melhorVaga;
+    });
+}

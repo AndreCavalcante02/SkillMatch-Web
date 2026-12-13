@@ -1,3 +1,8 @@
+import {
+    Vaga,
+    VagaFrontEnd
+} from "./motor.js";
+
 // Perfil inicial de demonstração do candidato.
 export const candidatoInicial = {
     nome: "André",
@@ -50,7 +55,32 @@ export async function carregarVagas() {
         throw new Error("Não foi possível carregar as vagas.");
     }
 
-    const vagas = await resposta.json();
+    const dadosVagas = await resposta.json();
+
+    const vagas = dadosVagas.map(dados => {
+        const possuiReact = dados.habilidades.some(habilidade =>
+            habilidade.trim().toLowerCase() === "react"
+        );
+
+        if (possuiReact) {
+            return new VagaFrontEnd(
+                dados.id,
+                dados.empresa,
+                dados.cargo,
+                dados.descricao,
+                dados.habilidades,
+                "React"
+            );
+        }
+
+        return new Vaga(
+            dados.id,
+            dados.empresa,
+            dados.cargo,
+            dados.descricao,
+            dados.habilidades
+        );
+    });
 
     return vagas;
 }

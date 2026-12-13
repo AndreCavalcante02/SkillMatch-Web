@@ -1,9 +1,11 @@
 import {
-    recomendarEstudos
+    recomendarEstudos,
+    encontrarMelhorVaga
 } from "./motor.js";
 
 import {
     carregarVagas,
+    carregarPerfil,
     buscarPerfilPorNome,
     salvarPerfil
 } from "./dados.js";
@@ -12,6 +14,7 @@ import {
     exibirStatus,
     renderizarVagas,
     renderizarRecomendacoes,
+    renderizarMelhorVaga,
     preencherFormularioPerfil,
     obterDadosFormulario,
     renderizarPerfil
@@ -74,6 +77,10 @@ function configurarFormulario(vagas, candidatoInicial) {
 
         renderizarVagas(vagas, candidatoAtual);
 
+        const melhorVaga = encontrarMelhorVaga(vagas, candidatoAtual);
+
+        renderizarMelhorVaga(melhorVaga, candidatoAtual);
+
         const recomendacoes = recomendarEstudos(vagas, candidatoAtual);
 
         renderizarRecomendacoes(recomendacoes);
@@ -93,14 +100,7 @@ async function iniciarAplicacao() {
             return;
         }
 
-        const candidato = {
-            nome: "",
-            area: "",
-            nivel: "",
-            objetivo: "",
-            habilidades: [],
-            experienciaMeses: 0
-        };
+        const candidato = carregarPerfil();
 
         preencherFormularioPerfil(candidato);
 
@@ -109,6 +109,11 @@ async function iniciarAplicacao() {
         configurarFormulario(vagas, candidato);
 
         renderizarVagas(vagas, candidato);
+
+        const melhorVaga = encontrarMelhorVaga(vagas, candidato);
+
+        renderizarMelhorVaga(melhorVaga, candidato);
+        
         exibirStatus("");
 
         console.log("Vagas carregadas com sucesso:", vagas);

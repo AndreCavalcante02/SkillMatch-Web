@@ -91,11 +91,9 @@ As vagas são disponibilizadas pelo arquivo `assets/data/vagas.json`.
 
 ## 🔗 Links do Projeto
 
-**Repositório GitHub:** https://github.com/AndreCavalcante02/SkillMatch-Web
-
-**Quadro Trello (Kanban):** https://trello.com/b/z19hG9Ij/skillmatchweb
-
-**Demonstração em vídeo:** https://drive.google.com/file/d/1r1l5fttcGSR-6rCaQneFX7wKArhnGhjf/view?usp=drive_link
+- **Repositório GitHub:** [SkillMatch-Web](https://github.com/AndreCavalcante02/SkillMatch-Web)
+- **Quadro Trello (Kanban):** [SkillMatchWeb](https://trello.com/b/z19hG9Ij/skillmatchweb)
+- **Demonstração em vídeo:** [Assistir ao vídeo no Google Drive](https://drive.google.com/file/d/1r1l5fttcGSR-6rCaQneFX7wKArhnGhjf/view?usp=drive_link)
 
 ## 🎥 Demonstração do Projeto
 
@@ -111,7 +109,7 @@ Durante a demonstração, são apresentados:
 - **Persistência dos dados:** demonstração de que as alterações do perfil permanecem salvas após atualizar a página, utilizando localStorage.
 - **Estrutura técnica:** apresentação da organização dos arquivos, dos módulos JavaScript e do carregamento das vagas por meio da Fetch API.
 
-**Assista à demonstração:** [Acessar vídeo do SkillMatch-Web] (https://drive.google.com/file/d/1r1l5fttcGSR-6rCaQneFX7wKArhnGhjf/view?usp=drive_link)
+**Assista à demonstração:** [Acessar vídeo do SkillMatch-Web](https://drive.google.com/file/d/1r1l5fttcGSR-6rCaQneFX7wKArhnGhjf/view?usp=drive_link)
 
 ## Autor
 

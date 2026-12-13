@@ -182,3 +182,23 @@ form textarea:focus {
     outline-offset: 2px;
     border-color: #1e3a5f;
 }
+
+.logo {
+    display: block;
+    width: 210px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 15px;
+}
+
+.texto-acessivel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
